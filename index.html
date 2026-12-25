@@ -1,363 +1,111 @@
 <!DOCTYPE html>
 <html lang="sl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gozdni lov z miško (6–12 let)</title>
-  <style>
-    :root {
-      --bg: #f4f7f2;
-      --card: #ffffff;
-      --ink: #1f2933;
-      --muted: #52606d;
-      --accent: #2f855a;
-      --accent-2: #d69e2e;
-      --danger: #c53030;
-      --border: #d9e2ec;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    h1 { font-size: 1.15rem; margin: 0; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .seg {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #edf2f7;
-    }
-    .seg button {
-      border: 0;
-      background: transparent;
-      padding: 7px 12px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .seg button.active {
-      background: var(--accent);
-      color: #fff;
-    }
-    .levels { display: flex; flex-wrap: wrap; gap: 6px; }
-    .levels button {
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 6px;
-      padding: 5px 9px;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-    .levels button.active {
-      border-color: var(--accent);
-      background: #e6fffa;
-      font-weight: 700;
-    }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-      gap: 12px;
-    }
-    .hud {
-      width: min(960px, 100%);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .hud .task { font-weight: 600; }
-    .hud .stats { display: flex; gap: 16px; font-variant-numeric: tabular-nums; }
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn.secondary {
-      background: #4a5568;
-    }
-    #arena {
-      position: relative;
-      width: min(960px, 100%);
-      height: 540px;
-      background: linear-gradient(180deg, #e9f5ee 0%, #d8eadf 100%);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      user-select: none;
-    }
-    .target {
-      position: absolute;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid var(--accent);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-    .target:hover { transform: scale(1.06); }
-    .target.decoy { border-color: var(--danger); background: #fff5f5; }
-    .target.clue { border-style: dashed; border-color: var(--accent-2); background: #fffff0; }
-    .basket {
-      position: absolute;
-      right: 24px;
-      bottom: 24px;
-      border: 3px dashed var(--accent);
-      background: rgba(255,255,255,0.85);
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .banner {
-      position: absolute;
-      inset: 0;
-      background: rgba(255,255,255,0.92);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      text-align: center;
-      padding: 24px;
-    }
-    .banner.show { display: flex; }
-    .note { color: var(--muted); font-size: 0.9rem; max-width: 520px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gozdni lov z miško</title>
+<meta name="description" content="Šest zabavnih gozdnih izzivov za spretno uporabo računalniške miške.">
+<style>
+:root{--ink:#243f36;--muted:#60776d;--green:#22664c;--dark:#164a37;--white:#fffdf7;--line:#dce7d7;--gold:#ffcf69;--mint:#e7f2e1;--shadow:0 6px 0 #dce5d5}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f7f8ee;color:var(--ink);font:500 16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #d38c24;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+header{background:#fffdf7;border-bottom:1px solid var(--line);padding:16px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:52px;height:52px;display:grid;place-items:center;background:var(--mint);border:1px solid #c6ddca;border-radius:17px;font-size:30px}.brand h1{font-size:clamp(20px,2.4vw,28px);line-height:1.13;letter-spacing:-.7px;margin:0;font-weight:850}.brand p{margin:3px 0 0;color:var(--muted);font-size:14px}.age{display:flex;align-items:center;gap:5px;background:#edf0e6;border-radius:13px;padding:5px}.age button{border:0;background:transparent;padding:10px 15px;border-radius:9px;font-weight:750}.age button[aria-pressed=true]{background:var(--green);color:white;box-shadow:0 2px 3px #174c2630}.age-label{font-size:14px;color:var(--muted);font-weight:700;margin-right:8px}
+.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;padding:24px clamp(16px,4vw,48px) 25px}.sidebar{display:flex;flex-direction:column;gap:13px}.side-header{display:flex;justify-content:space-between;align-items:center}.side-header h2{margin:0;font-size:17px;font-weight:850}.completion{font-size:14px;font-weight:800;color:var(--green)}.side-meter,.score-meter{height:9px;background:#e2eadb;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:#56a66c;border-radius:9px;transition:width .25s}.level-list{display:grid;gap:8px}.level{display:flex;align-items:center;text-align:left;gap:10px;padding:11px 9px;border:1px solid var(--line);border-radius:14px;background:#fffdf8;min-height:64px;width:100%;box-shadow:0 2px 0 #e4e9dc;transition:transform .1s,background .1s}.level:hover{background:#f0f7e9;transform:translateY(-1px)}.level.selected{border:2px solid #4d9166;background:#e7f2df;padding:10px 8px;box-shadow:0 3px 0 #c9dec5}.level-num{height:27px;width:27px;border-radius:9px;background:#eef0e7;color:#537064;display:grid;place-items:center;font-size:14px;font-weight:850;flex:none}.level.selected .level-num{background:var(--green);color:white}.level-emoji{font-size:25px;flex:none}.level-name{font-weight:750;font-size:15px;line-height:1.2}.check{margin-left:auto;color:#237450;font-weight:900;font-size:18px}.tip{background:#fff3ce;border:1px solid #eee0b0;border-radius:14px;padding:13px;color:#664e25;font-size:14px;display:flex;gap:9px}.tip span:first-child{font-size:22px}
+main{min-width:0}.game-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:0 0 12px}.game-head h2{font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-.8px;margin:0 0 5px;font-weight:850}.game-head p{margin:0;color:var(--muted);font-size:16px}.actions{display:flex;gap:7px;flex-wrap:wrap}.ghost{border:1px solid #c9d9c8;background:#fffdf7;border-radius:11px;padding:9px 13px;font-weight:750;font-size:14px}.ghost:hover{background:#e8f3e2}.hud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:#fffdf7;border:1px solid var(--line);border-radius:15px;padding:12px 16px;margin-bottom:12px}.scoreline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 7px;font-size:14px;font-weight:750;color:var(--muted)}.score-num{font-size:18px;color:var(--ink);font-weight:850}.clock{padding:8px 13px;background:#f2f5e9;border-radius:10px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.clock.urgent{background:#ffe5cb;color:#962e20}
+#arena{isolation:isolate;position:relative;overflow:hidden;touch-action:none;user-select:none;min-height:380px;height:clamp(410px,59vh,660px);border:2px solid #b8d2b2;border-radius:23px;background:linear-gradient(180deg,#d8f1df 0%,#e8f5d6 60%,#c9e6a8 100%);box-shadow:var(--shadow)}.scenery{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.sun{position:absolute;right:13%;top:9%;height:72px;width:72px;background:#fff7c0;border-radius:50%;box-shadow:0 0 0 14px #fff7c04a}.cloud{width:145px;height:34px;background:#fff9;border-radius:50px;position:absolute;top:10%;left:10%}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:100%;bottom:0}.cloud:before{width:63px;height:54px;left:25px}.cloud:after{width:48px;height:46px;right:20px}.hill{position:absolute;border-radius:50%;width:75%;height:48%;bottom:-27%;background:#a9d193;left:-9%}.hill.h2{left:40%;bottom:-25%;background:#91be7c}.trees{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:end;opacity:.65;font-size:clamp(24px,6vw,80px);filter:saturate(.6);line-height:1;transform:translateY(8%)}.ground{position:absolute;inset:auto 0 0;height:16px;background:#86b96c44}.arena-content{position:absolute;inset:0}.target{position:absolute;display:grid;place-items:center;border:3px solid #38825a;background:#fffdf2;border-radius:50%;box-shadow:0 4px 0 #41774b34,0 5px 13px #31634428;font-family:system-ui;line-height:1;z-index:2;cursor:pointer;transition:background .1s,box-shadow .1s;touch-action:none;padding:0}.target:hover{background:#fff0aa;box-shadow:0 4px 0 #41774b34,0 0 0 5px #fff7b680}.target.decoy{border:3px dashed #b86465;background:#fff0e7;cursor:not-allowed}.target.drag{cursor:grab}.target.dragging{cursor:grabbing;z-index:5;box-shadow:0 0 0 6px #fff7c080}.basket{position:absolute;right:17px;bottom:16px;display:grid;place-items:center;align-content:center;gap:0;border:3px dashed #49834d;border-radius:19px;background:#f9fff0d9;color:#295c38;font-weight:850;pointer-events:none;font-size:17px}.basket span{font-size:40px}.basket.over{background:#fff1b1;border-color:#a47b28}.pop{position:absolute;font-size:25px;color:#2c6e3d;font-weight:950;pointer-events:none;animation:pop .55s ease-out forwards;z-index:10}@keyframes pop{to{opacity:0;transform:translateY(-34px)}}.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;z-index:15;background:#e3f2d545}.overlay[hidden]{display:none}.panel{width:min(440px,100%);background:#fffdf5;border:1px solid #c6ddbd;border-radius:24px;text-align:center;padding:24px clamp(16px,4vw,30px);box-shadow:0 8px 0 #4c79542b,0 14px 36px #32603a33}.hero-icon{width:90px;height:90px;display:grid;place-items:center;margin:auto;background:#e5f1df;border:2px solid #d1e5c7;border-radius:29px;font-size:49px}.panel h3{margin:14px 0 9px;font-size:clamp(22px,3vw,29px);line-height:1.14;letter-spacing:-.6px;font-weight:850}.panel p{font-size:17px;margin:0;color:#526b60}.panel .extra{font-size:14px;margin-top:8px;color:#6b7b68}.panel-buttons{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:21px}.primary{background:var(--green);border:0;border-radius:13px;color:white;font-weight:850;font-size:17px;padding:13px 22px;box-shadow:0 4px 0 var(--dark)}.primary:hover{background:#2c7d56}.primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--dark)}.feedback{min-height:26px;margin:12px 2px;color:var(--green);font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px}.toggle{font-size:14px;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}.toggle input{accent-color:var(--green);width:18px;height:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:15px;padding-top:16px}.sidebar{gap:7px}.side-header{margin-top:0}.level-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.level{min-height:54px;gap:5px}.level-emoji{font-size:20px}.level-name{font-size:13px}.level-num{height:22px;width:22px}.tip{display:none}.game-head h2{font-size:25px}#arena{height:clamp(410px,53vh,560px)}}@media(max-width:520px){header{padding:11px 13px}.brand-icon{width:42px;height:42px}.brand p{font-size:13px}.age-label{display:none}.age{width:100%;justify-content:center}.age button{flex:1}.layout{padding:12px}.level-list{grid-template-columns:repeat(2,minmax(0,1fr))}.game-head{flex-direction:column}.hud{padding:9px;gap:8px}.clock{font-size:13px;padding:7px}#arena{min-height:390px}.feedback{flex-wrap:wrap}.panel{padding:19px 14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.pop{animation:none}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>🌲 Gozdni lov z miško</h1>
-    <div class="controls">
-      <div class="seg" role="group" aria-label="Starostna skupina">
-        <button id="ageYoung" class="active" type="button">6–8 let</button>
-        <button id="ageOlder" type="button">9–12 let</button>
-      </div>
-      <div class="levels" id="levelButtons"></div>
-    </div>
-  </header>
-
-  <main>
-    <div class="hud">
-      <div class="task" id="taskText">Pripravi se na ogrevanje.</div>
-      <div class="stats">
-        <div>Točke: <strong id="score">0</strong> / <span id="goal">8</span></div>
-        <div>Čas: <strong id="timer">—</strong></div>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn" id="startBtn" type="button">Začni stopnjo</button>
-        <button class="btn secondary" id="nextBtn" type="button" style="display:none;">Naslednja stopnja</button>
-      </div>
-    </div>
-
-    <div id="arena">
-      <div class="banner show" id="banner">
-        <h2 id="bannerTitle" style="margin:0;">Izberi stopnjo in klikni Začni</h2>
-        <p class="note" id="bannerDesc">
-          Mlajši (6–8 let) imajo večje tarče in brez časovnega pritiska. Starejši (9–12 let) imajo manjše tarče, časovnico, vabe in desni klik.
-        </p>
-        <button class="btn" id="bannerStart" type="button">Začni</button>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    const LEVELS = [
-      { id: 'hover', name: '1. Lebdenje', descYoung: 'Zapelji z miško čez kresničke (brez klikanja).', descOlder: 'Zapelji čez kresničke, izogni se rdečim vabam.' },
-      { id: 'click', name: '2. Klik', descYoung: 'Enkrat klikni vsak žir.', descOlder: 'Klikni zlate žire, rdečih vab ne klikaj.' },
-      { id: 'dblclick', name: '3. Dvoklik', descYoung: 'Dvoklikni vsak oreh.', descOlder: 'Hitro dvoklikni orehe, ne premikaj miške.' },
-      { id: 'falling', name: '4. Padajoča jabolka', descYoung: 'Klikni padajoča jabolka, preden padejo.', descOlder: 'Ujemi hitra jabolka, rdečih vab ne klikaj.' },
-      { id: 'drag', name: '5. Povleci in spusti', descYoung: 'Povleci gobe v košaro.', descOlder: 'Povleci gobe v ožjo košaro.' },
-      { id: 'rightclick', name: '6. Desni klik', descYoung: 'Z desnim klikom označi skrite sledi.', descOlder: 'Z desnim klikom preglej črtkane sledi (vabe ignoriraj).' }
-    ];
-
-    let ageGroup = 'young'; // 'young' | 'older'
-    let levelIdx = 0;
-    let score = 0;
-    let goal = 8;
-    let running = false;
-    let timeLeft = 0;
-    let timerId = null;
-    let spawnId = null;
-    let animId = null;
-
-    const arena = document.getElementById('arena');
-    const banner = document.getElementById('banner');
-    const bannerTitle = document.getElementById('bannerTitle');
-    const bannerDesc = document.getElementById('bannerDesc');
-    const taskText = document.getElementById('taskText');
-    const scoreEl = document.getElementById('score');
-    const goalEl = document.getElementById('goal');
-    const timerEl = document.getElementById('timer');
-    const nextBtn = document.getElementById('nextBtn');
-    const levelButtons = document.getElementById('levelButtons');
-
-    arena.addEventListener('contextmenu', e => e.preventDefault());
-
-    function cfg() {
-      return ageGroup === 'young'
-        ? { size: 74, goal: 6, time: 0, fallSpeed: 1.35, spawnMs: 1150, decoyChance: 0, basketW: 190, basketH: 130 }
-        : { size: 46, goal: 10, time: 30, fallSpeed: 2.8, spawnMs: 750, decoyChance: 0.3, basketW: 120, basketH: 95 };
-    }
-
-    function renderLevelButtons() {
-      levelButtons.innerHTML = '';
-      LEVELS.forEach((lv, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = lv.name;
-        b.className = i === levelIdx ? 'active' : '';
-        b.onclick = () => { levelIdx = i; prepareLevel(); };
-        levelButtons.appendChild(b);
-      });
-    }
-
-    function clearArena() {
-      [...arena.children].forEach(el => { if (el !== banner) el.remove(); });
-      clearInterval(timerId);
-      clearInterval(spawnId);
-      cancelAnimationFrame(animId);
-    }
-
-    function prepareLevel() {
-      clearArena();
-      running = false;
-      score = 0;
-      const c = cfg();
-      goal = c.goal;
-      scoreEl.textContent = score;
-      goalEl.textContent = goal;
-      const lv = LEVELS[levelIdx];
-      taskText.textContent = ageGroup === 'young' ? lv.descYoung : lv.descOlder;
-      timerEl.textContent = c.time ? `${c.time} s` : 'Brez omejitve';
-      nextBtn.style.display = 'none';
-      bannerTitle.textContent = lv.name;
-      bannerDesc.textContent = taskText.textContent;
-      banner.classList.add('show');
-      renderLevelButtons();
-    }
-
-    function addScore(delta) {
-      score = Math.max(0, score + delta);
-      scoreEl.textContent = score;
-      if (score >= goal) finishLevel(true);
-    }
-
-    function finishLevel(won) {
-      running = false;
-      clearArena();
-      bannerTitle.textContent = won ? 'Odlično! Stopnja opravljena 🎉' : 'Čas je potekel';
-      bannerDesc.textContent = `Zbranih točk: ${score} / ${goal}.`; banner.classList.add('show'); if (won && levelIdx < LEVELS.length - 1) nextBtn.style.display = 'inline-block'; }  function randPos(size, padBottom = 20) { const maxX = Math.max(10, arena.clientWidth - size - 16); const maxY = Math.max(10, arena.clientHeight - size - padBottom); return { x: 8 + Math.random() * maxX, y: 8 + Math.random() * maxY }; }  function startLevel() { clearArena(); running = true; score = 0; const c = cfg(); goal = c.goal; scoreEl.textContent = score; goalEl.textContent = goal; banner.classList.remove('show'); nextBtn.style.display = 'none';  if (c.time > 0) { timeLeft = c.time; timerEl.textContent = `${timeLeft} s`;
-        timerId = setInterval(() => {
-          timeLeft -= 1;
-          timerEl.textContent = `${timeLeft} s`; if (timeLeft <= 0) finishLevel(false); }, 1000); }  const id = LEVELS[levelIdx].id; if (id === 'hover' \vert{}\vert{} id === 'click' \vert{}\vert{} id === 'dblclick' \vert{}\vert{} id === 'rightclick') { const spawnBatch = () => { if (!running) return; const count = ageGroup === 'young' ? 4 : 6; for (let i = 0; i < count; i++) { const isDecoy = Math.random() < c.decoyChance; const el = document.createElement('div'); el.className = 'target' + (isDecoy ? ' decoy' : (id === 'rightclick' ? ' clue' : '')); el.style.width = el.style.height = `${c.size}px`;
-            el.style.fontSize = `${Math.round(c.size * 0.48)}px`; const pos = randPos(c.size); el.style.left = `${pos.x}px`;
-            el.style.top = `${pos.y}px`; el.textContent = isDecoy ? '💣' : (id === 'hover' ? '✨' : id === 'click' ? '🌰' : id === 'dblclick' ? '🥜' : '🔎');  const collect = () => { if (!running) return; el.remove(); addScore(isDecoy ? -2 : 1); if (arena.querySelectorAll('.target:not(.decoy)').length === 0) spawnBatch(); };  if (id === 'hover') el.onmouseenter = collect; if (id === 'click') el.onclick = collect; if (id === 'dblclick') el.ondblclick = collect; if (id === 'rightclick') el.oncontextmenu = e => { e.preventDefault(); collect(); }; arena.appendChild(el); } }; spawnBatch(); } else if (id === 'falling') { const items = []; const spawnApple = () => { if (!running) return; const isDecoy = Math.random() < c.decoyChance; const el = document.createElement('div'); el.className = 'target' + (isDecoy ? ' decoy' : ''); el.style.width = el.style.height = `${c.size}px`;
-          el.style.fontSize = `${Math.round(c.size * 0.48)}px`; const x = 12 + Math.random() * (arena.clientWidth - c.size - 24); const obj = { el, x, y: -c.size, isDecoy, speed: c.fallSpeed * (0.85 + Math.random() * 0.45) }; el.style.left = `${x}px`;
-          el.style.top = `${obj.y}px`; el.textContent = isDecoy ? '🕸️' : '🍎'; el.onclick = () => { if (!running) return; addScore(isDecoy ? -2 : 1); obj.dead = true; el.remove(); }; arena.appendChild(el); items.push(obj); }; spawnApple(); spawnId = setInterval(spawnApple, c.spawnMs);  const tick = () => { if (!running) return; for (let i = items.length - 1; i >= 0; i--) { const o = items[i]; if (o.dead) { items.splice(i, 1); continue; } o.y += o.speed; o.el.style.top = `${o.y}px`;
-            if (o.y > arena.clientHeight) {
-              o.el.remove();
-              items.splice(i, 1);
-            }
-          }
-          animId = requestAnimationFrame(tick);
-        };
-        animId = requestAnimationFrame(tick);
-      } else if (id === 'drag') {
-        const basket = document.createElement('div');
-        basket.className = 'basket';
-        basket.style.width = `${c.basketW}px`; basket.style.height = `${c.basketH}px`;
-        basket.textContent = '🧺 Košara';
-        arena.appendChild(basket);
-
-        const spawnMushroom = () => {
-          if (!running) return;
-          const el = document.createElement('div');
-          el.className = 'target';
-          el.style.width = el.style.height = `${c.size}px`; el.style.fontSize = `${Math.round(c.size * 0.48)}px`;
-          const pos = randPos(c.size, c.basketH + 40);
-          el.style.left = `${pos.x}px`; el.style.top = `${pos.y}px`;
-          el.textContent = '🍄';
-
-          let dragging = false, ox = 0, oy = 0;
-          el.onmousedown = e => {
-            if (e.button !== 0 || !running) return;
-            dragging = true;
-            const r = el.getBoundingClientRect();
-            ox = e.clientX - r.left;
-            oy = e.clientY - r.top;
-          };
-          window.addEventListener('mousemove', e => {
-            if (!dragging) return;
-            const ar = arena.getBoundingClientRect();
-            el.style.left = `${e.clientX - ar.left - ox}px`; el.style.top = `${e.clientY - ar.top - oy}px`;
-          });
-          window.addEventListener('mouseup', () => {
-            if (!dragging) return;
-            dragging = false;
-            const er = el.getBoundingClientRect();
-            const br = basket.getBoundingClientRect();
-            const hit = !(er.right < br.left || er.left > br.right || er.bottom < br.top || er.top > br.bottom);
-            if (hit) {
-              el.remove();
-              addScore(1);
-              if (running) spawnMushroom();
-            }
-          });
-          arena.appendChild(el);
-        };
-        for (let i = 0; i < (ageGroup === 'young' ? 3 : 4); i++) spawnMushroom();
-      }
-    }
-
-    document.getElementById('ageYoung').onclick = () => {
-      ageGroup = 'young';
-      document.getElementById('ageYoung').classList.add('active');
-      document.getElementById('ageOlder').classList.remove('active');
-      prepareLevel();
-    };
-    document.getElementById('ageOlder').onclick = () => {
-      ageGroup = 'older';
-      document.getElementById('ageOlder').classList.add('active');
-      document.getElementById('ageYoung').classList.remove('active');
-      prepareLevel();
-    };
-    document.getElementById('startBtn').onclick = startLevel;
-    document.getElementById('bannerStart').onclick = startLevel;
-    nextBtn.onclick = () => { levelIdx = Math.min(LEVELS.length - 1, levelIdx + 1); prepareLevel(); };
-
-    prepareLevel();
-  </script>
+<header>
+ <div class="brand"><div class="brand-icon" aria-hidden="true">🐿️</div><div><h1>Gozdni lov z miško</h1><p>Postani mojster računalniške miške!</p></div></div>
+ <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px"><span class="age-label">Izberi zahtevnost</span><div class="age" role="group" aria-label="Zahtevnost"><button id="young" aria-pressed="true">🌱 6–8 let</button><button id="older" aria-pressed="false">🌿 9–12 let</button></div></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-header"><h2>Gozdni izzivi</h2><span class="completion" id="completed">0 / 6</span></div>
+ <div class="side-meter"><div class="bar" id="completeBar"></div></div>
+ <nav id="levels" class="level-list" aria-label="Stopnje igre"></nav>
+ <button class="ghost" id="resetProgress" title="Ponastavi opravljene izzive">Nov začetek</button><div class="tip"><span aria-hidden="true">💡</span><span id="tip">Miško drži sproščeno. Vzemi si čas in vadi v svojem ritmu.</span></div>
+</aside>
+<main>
+ <div class="game-head"><div><h2 id="heading"></h2><p id="instruction"></p></div><div class="actions"><button class="ghost" id="restart">↻ Ponovi</button><button class="ghost" id="stop" hidden>Ustavi</button></div></div>
+ <div class="hud"><div><div class="scoreline"><span id="goalLabel">Zbrano</span><span class="score-num" id="score">0 / 6</span></div><div class="score-meter"><div id="scoreBar" class="bar"></div></div></div><div class="clock" id="clock">⏱ Brez omejitve</div></div>
+ <section id="arena" aria-label="Igralno polje">
+  <div class="scenery" aria-hidden="true"><div class="sun"></div><div class="cloud"></div><div class="hill"></div><div class="hill h2"></div><div class="trees"><span>🌲🌳</span><span>🌿</span><span>🌲</span><span>🌳🌲</span></div><div class="ground"></div></div>
+  <div class="arena-content" id="field"></div>
+  <div class="overlay" id="overlay"><div class="panel"><div class="hero-icon" id="panelIcon" aria-hidden="true"></div><h3 id="panelTitle"></h3><p id="panelDesc"></p><p id="panelExtra" class="extra"></p><div class="panel-buttons"><button id="start" class="primary">Začni igro</button><button id="next" class="primary" hidden>Naslednji izziv</button></div></div></div>
+ </section>
+ <div class="feedback"><span id="feedback" role="status" aria-live="polite"></span><label class="toggle" id="timerToggle" hidden><input type="checkbox" id="timed" checked> Igra na čas</label></div>
+</main>
+</div>
+<script>
+'use strict';
+const levels=[
+ {name:'Premik miške',icon:'✨',nameTarget:'kresničke',young:'Premakni kazalec čez vsako kresničko. Ne klikaj!',older:'Premakni kazalec čez kresničke. Izogni se gobam z rdečim robom.',tip:'Premikaj miško po podlagi, ne da bi pritisnil/-a gumb.'},
+ {name:'Enojni klik',icon:'🌰',nameTarget:'lešnike',young:'Z levim gumbom enkrat klikni vsak lešnik.',older:'Enkrat klikni lešnike. Gob z rdečim robom ne klikaj.',tip:'Kazalec postavi na predmet, nato enkrat pritisni in spusti levi gumb.'},
+ {name:'Dvoklik',icon:'🐿️',nameTarget:'veverice',young:'Dvakrat hitro klikni isto veverico z levim gumbom.',older:'Hitro dvoklikni veverice. Med klikoma ne premikaj miške.',tip:'Dva hitra klika na istem mestu. Ne drži gumba pritisnjenega.'},
+ {name:'Ujemi jabolka',icon:'🍎',nameTarget:'jabolka',young:'Klikni padajoče jabolko, preden pade na tla.',older:'Ujemi hitrejša jabolka, srne pa pusti pri miru.',tip:'Sledi jabolku s kazalcem in klikni, ko je kazalec na njem.'},
+ {name:'Povleci in spusti',icon:'🍄',nameTarget:'gobe',young:'Povleci vsako gobo v košaro in jo tam spusti.',older:'Povleci vsako gobo v manjšo košaro. Spusti jo na sredini.',tip:'Pritisni levi gumb, ga drži med premikanjem in ga spusti v košari.'},
+ {name:'Desni klik',icon:'🐾',nameTarget:'sledi',young:'Z desnim gumbom miške klikni vsako sled.',older:'Z desnim gumbom klikni sledi, gob ne označuj.',tip:'Pritisni desni gumb miške samo enkrat.'}
+];
+const $=id=>document.getElementById(id);
+const field=$('field'),arena=$('arena');
+let group='young',idx=0,score=0,goal=6,running=false,session=0,timer=null,spawnTimer=null,raf=null,deadline=0,finished=false, lastPointer=null,items=[],basket=null;
+let progress={young:[],older:[]};try{const saved=JSON.parse(localStorage.getItem('gozdni-lov-v1'));for(const g of ['young','older'])if(Array.isArray(saved?.[g]))progress[g]=saved[g].filter(n=>Number.isInteger(n)&&n>=0&&n<6)}catch{}
+const config=()=>group==='young'?{size:78,goal:6,time:0,speed:83,spawn:1200,basket:[160,116],count:3,decoys:0}:{size:52,goal:10,time:$('timed').checked?45:0,speed:152,spawn:850,basket:[105,91],count:4,decoys:1};
+function renderNav(){
+ $('levels').replaceChildren();levels.forEach((l,i)=>{const b=document.createElement('button');b.className='level'+(idx===i?' selected':'');b.setAttribute('aria-current',idx===i?'step':'false');b.innerHTML='<span class="level-num">'+(i+1)+'</span><span class="level-emoji" aria-hidden="true">'+l.icon+'</span><span class="level-name">'+l.name+'</span>'+(progress[group].includes(i)?'<span class="check" aria-label="Opravljeno">✓</span>':'');b.onclick=()=>{idx=i;prepare()};$('levels').append(b)});
+ $('completed').textContent=progress[group].length+' / 6';$('completeBar').style.width=(progress[group].length/6*100)+'%';
+ $('young').setAttribute('aria-pressed',group==='young');$('older').setAttribute('aria-pressed',group==='older');
+}
+function clean(){running=false;session++;clearInterval(timer);clearInterval(spawnTimer);cancelAnimationFrame(raf);timer=spawnTimer=raf=null;field.replaceChildren();items=[];basket=null}
+function updateScore(){ $('score').textContent=score+' / '+goal;$('scoreBar').style.width=(score/goal*100)+'%' }
+function setClock(n){$('clock').textContent=n?('⏱ '+n+' s'):'⏱ Brez omejitve';$('clock').classList.toggle('urgent',n>0&&n<=10)}
+function prepare(){clean();finished=false;score=0;goal=config().goal;updateScore();renderNav();const l=levels[idx];$('heading').textContent=(idx+1)+'. '+l.name;$('instruction').textContent=l[group];$('tip').textContent=l.tip;$('goalLabel').textContent='Zbrano';$('timerToggle').hidden=group==='young';setClock(config().time);$('panelIcon').textContent=l.icon;$('panelTitle').textContent=l.name;$('panelDesc').textContent=l[group];$('panelExtra').textContent='Zberi '+goal+' predmetov. '+(config().time?'Na voljo imaš '+config().time+' sekund.':'Vadi brez časovne omejitve.');$('start').textContent='Začni igro';$('start').hidden=false;$('next').hidden=true;$('overlay').hidden=false;$('stop').hidden=true;$('feedback').textContent='Pripravljen/-a?'}
+function finish(win){if(!running)return;clean();finished=true;const all=win&&progress[group].length===5&&!progress[group].includes(idx);if(win&&!progress[group].includes(idx)){progress[group].push(idx);try{localStorage.setItem('gozdni-lov-v1',JSON.stringify(progress))}catch{}}
+ renderNav();$('panelIcon').textContent=win?(all?'🏆':'🌟'):'🌱';$('panelTitle').textContent=win?(all?'Vseh šest izzivov!':'Odlično opravljeno!'):'Poskusi še enkrat!';$('panelDesc').textContent=win?('Zbral/-a si vseh '+goal+' predmetov. Bravo!'):('Zbral/-a si '+score+' od '+goal+' predmetov. Vsak poskus šteje!');$('panelExtra').textContent=win?(all?'Postal/-a si mojster miške!':'Lahko ponoviš izziv ali nadaljuješ.'): 'Za mirnejšo vadbo izklopi igro na čas.';$('overlay').hidden=false;$('start').textContent='Igraj znova';$('start').hidden=false;$('next').hidden=!(win&&idx<5);$('stop').hidden=true;$('feedback').textContent=win?'Bravo, uspelo ti je!':'Z vajo postajaš vedno bolj spreten/-na.'}
+function bounds(){return {w:field.clientWidth,h:field.clientHeight}}
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+function point(size,avoidBasket=false,avoidPointer=false){const {w,h}=bounds();const top=12,maxX=Math.max(top,w-size-12),maxY=Math.max(top,h-size-16);let best=null;
+ for(let k=0;k<110;k++){const x=top+Math.random()*(maxX-top),y=top+Math.random()*(maxY-top);
+  if(avoidBasket&&basket){const b=basket.getBoundingClientRect(),r=field.getBoundingClientRect();if(x+size+14>b.left-r.left&&y+size+14>b.top-r.top)continue}
+  if(avoidPointer&&lastPointer&&x-6<lastPointer.x&&x+size+6>lastPointer.x&&y-6<lastPointer.y&&y+size+6>lastPointer.y)continue;
+  const overlap=[...field.querySelectorAll('.target')].some(e=>x<e.offsetLeft+e.offsetWidth+9&&x+size+9>e.offsetLeft&&y<e.offsetTop+e.offsetHeight+9&&y+size+9>e.offsetTop);
+  if(!overlap)return{x,y};if(!best)best={x,y};
+ }return best || {x:Math.min(15,maxX),y:Math.min(15,maxY)}}
+function makeTarget(icon,size,pos,decoy=false){const e=document.createElement('div');e.className='target'+(decoy?' decoy':'');e.style.cssText='width:'+size+'px;height:'+size+'px;left:'+pos.x+'px;top:'+pos.y+'px;font-size:'+Math.round(size*.56)+'px';e.textContent=icon;e.setAttribute('aria-label',decoy?'Vaba':levels[idx].nameTarget);field.append(e);return e}
+function popup(x,y,txt){let e=document.createElement('div');e.className='pop';e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';field.append(e);setTimeout(()=>e.remove(),550)}
+function collect(e,decoy=false){if(!running||!e.isConnected)return false;const x=e.offsetLeft+e.offsetWidth/4,y=e.offsetTop;e.remove();if(decoy){$('feedback').textContent='Pazi na vabe z rdečim robom!';popup(x,y,'Ups!');return true}
+ score++;updateScore();$('feedback').textContent=['Super!','Odlično!','Kar tako naprej!','Bravo!'][score%4];if(score>=goal){finish(true);return false}popup(x,y,'+1');return true}
+function staticBatch(){const c=config();if(!running)return;field.querySelectorAll('.target.decoy').forEach(e=>e.remove());const count=Math.min(c.count,goal-score);
+ for(let i=0;i<count+c.decoys;i++){const decoy=i>=count;const e=makeTarget(decoy?'🍄':levels[idx].icon,c.size,point(c.size,false,idx===0),decoy);let handler=ev=>{if(idx===5)ev.preventDefault();if(!collect(e,decoy))return;if(!field.querySelector('.target:not(.decoy)'))staticBatch()};
+ if(idx===0)e.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')handler(ev)});
+ else if(idx===1)e.addEventListener('click',handler);
+ else if(idx===2)e.addEventListener('dblclick',handler);
+ else if(idx===5)e.addEventListener('contextmenu',handler);
+ }}
+function falling(){const c=config();let counter=0;const spawn=()=>{if(!running)return;const {w}=bounds();counter++;const decoy=group==='older'&&counter%5===0;let x=10+Math.random()*Math.max(1,w-c.size-20);const e=makeTarget(decoy?'🦌':'🍎',c.size,{x,y:5},decoy);const it={e,x,y:5,speed:c.speed*(.9+Math.random()*.2)};items.push(it);e.addEventListener('click',()=>collect(e,decoy))};let last=performance.now();const tick=now=>{if(!running)return;const dt=Math.min(.25,(now-last)/1000);last=now;items=items.filter(o=>{if(!o.e.isConnected)return false;o.y+=dt*o.speed;o.e.style.top=o.y+'px';if(o.y>field.clientHeight){o.e.remove();return false}return true});raf=requestAnimationFrame(tick)};spawn();spawnTimer=setInterval(spawn,c.spawn);raf=requestAnimationFrame(tick)}
+function dragGame(){const c=config();basket=document.createElement('div');basket.className='basket';basket.style.width=c.basket[0]+'px';basket.style.height=c.basket[1]+'px';basket.innerHTML='<span aria-hidden="true">🧺</span>Košara';field.append(basket);
+ const spawn=()=>{if(!running)return;const position=point(c.size,true);const e=makeTarget('🍄',c.size,position);e.classList.add('drag');let drag=null;
+ const hit=()=>{const r=e.getBoundingClientRect(),b=basket.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return cx>=b.left&&cx<=b.right&&cy>=b.top&&cy<=b.bottom}
+ e.addEventListener('pointerdown',ev=>{if(!running||ev.button!==0||drag)return;ev.preventDefault();const r=e.getBoundingClientRect();drag={id:ev.pointerId,ox:ev.clientX-r.left,oy:ev.clientY-r.top,x:e.offsetLeft,y:e.offsetTop};e.setPointerCapture(ev.pointerId);e.classList.add('dragging')});
+ e.addEventListener('pointermove',ev=>{if(!drag||ev.pointerId!==drag.id)return;const r=field.getBoundingClientRect();e.style.left=clamp(ev.clientX-r.left-drag.ox,0,field.clientWidth-c.size)+'px';e.style.top=clamp(ev.clientY-r.top-drag.oy,0,field.clientHeight-c.size)+'px';basket.classList.toggle('over',hit())});
+ function release(ev,cancel){if(!drag||ev.pointerId!==drag.id)return;const old=drag;drag=null;e.classList.remove('dragging');if(!running||!basket)return;basket.classList.remove('over');if(!cancel&&hit()){if(collect(e)&&score+field.querySelectorAll('.target').length<goal)spawn()}else{e.style.left=old.x+'px';e.style.top=old.y+'px';$('feedback').textContent='Poskusi spustiti gobo na sredino košare.'}}
+ e.addEventListener('pointerup',ev=>release(ev,false));e.addEventListener('pointercancel',ev=>release(ev,true));e.addEventListener('lostpointercapture',ev=>release(ev,true));
+ };for(let i=0;i<Math.min(c.count,goal);i++)spawn()}
+function start(){clean();running=true;finished=false;score=0;const c=config();goal=c.goal;updateScore();$('overlay').hidden=true;$('stop').hidden=false;$('feedback').textContent='Gremo!';setClock(c.time);
+ if(c.time){deadline=performance.now()+c.time*1000;timer=setInterval(()=>{let left=Math.max(0,Math.ceil((deadline-performance.now())/1000));if(!left){$('clock').textContent='⏱ 0 s';finish(false)}else setClock(left)},150)}
+ if(idx===3)falling();else if(idx===4)dragGame();else staticBatch();
+}
+arena.addEventListener('pointermove',e=>{const r=field.getBoundingClientRect();lastPointer={x:e.clientX-r.left,y:e.clientY-r.top}});
+arena.addEventListener('contextmenu',e=>e.preventDefault());
+$('young').onclick=()=>{if(group!=='young'){group='young';prepare()}};$('older').onclick=()=>{if(group!=='older'){group='older';prepare()}};$('timed').onchange=prepare;
+$('resetProgress').onclick=()=>{if(confirm('Začni znova in ponastavi opravljene izzive za obe zahtevnosti?')){progress={young:[],older:[]};try{localStorage.removeItem('gozdni-lov-v1')}catch{};idx=0;prepare()}};
+$('start').onclick=start;$('stop').onclick=prepare;$('restart').onclick=prepare;$('next').onclick=()=>{idx=Math.min(5,idx+1);prepare()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&running)prepare()});
+let resizeTimeout;window.addEventListener('resize',()=>{clearTimeout(resizeTimeout);resizeTimeout=setTimeout(()=>{if(running)prepare()},160)});
+prepare();
+</script>
 </body>
 </html>
