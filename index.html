@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gozdni lov z miško (6–12 let)</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --accent: #2f855a;
+      --accent-2: #d69e2e;
+      --danger: #c53030;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { font-size: 1.15rem; margin: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #edf2f7;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .seg button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .levels { display: flex; flex-wrap: wrap; gap: 6px; }
+    .levels button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 6px;
+      padding: 5px 9px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .levels button.active {
+      border-color: var(--accent);
+      background: #e6fffa;
+      font-weight: 700;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      gap: 12px;
+    }
+    .hud {
+      width: min(960px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hud .task { font-weight: 600; }
+    .hud .stats { display: flex; gap: 16px; font-variant-numeric: tabular-nums; }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: #4a5568;
+    }
+    #arena {
+      position: relative;
+      width: min(960px, 100%);
+      height: 540px;
+      background: linear-gradient(180deg, #e9f5ee 0%, #d8eadf 100%);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .target {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .target:hover { transform: scale(1.06); }
+    .target.decoy { border-color: var(--danger); background: #fff5f5; }
+    .target.clue { border-style: dashed; border-color: var(--accent-2); background: #fffff0; }
+    .basket {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      border: 3px dashed var(--accent);
+      background: rgba(255,255,255,0.85);
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .banner {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 24px;
+    }
+    .banner.show { display: flex; }
+    .note { color: var(--muted); font-size: 0.9rem; max-width: 520px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌲 Gozdni lov z miško</h1>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Starostna skupina">
+        <button id="ageYoung" class="active" type="button">6–8 let</button>
+        <button id="ageOlder" type="button">9–12 let</button>
+      </div>
+      <div class="levels" id="levelButtons"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hud">
+      <div class="task" id="taskText">Pripravi se na ogrevanje.</div>
+      <div class="stats">
+        <div>Točke: <strong id="score">0</strong> / <span id="goal">8</span></div>
+        <div>Čas: <strong id="timer">—</strong></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" id="startBtn" type="button">Začni stopnjo</button>
+        <button class="btn secondary" id="nextBtn" type="button" style="display:none;">Naslednja stopnja</button>
+      </div>
+    </div>
+
+    <div id="arena">
+      <div class="banner show" id="banner">
+        <h2 id="bannerTitle" style="margin:0;">Izberi stopnjo in klikni Začni</h2>
+        <p class="note" id="bannerDesc">
+          Mlajši (6–8 let) imajo večje tarče in brez časovnega pritiska. Starejši (9–12 let) imajo manjše tarče, časovnico, vabe in desni klik.
+        </p>
+        <button class="btn" id="bannerStart" type="button">Začni</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const LEVELS = [
+      { id: 'hover', name: '1. Lebdenje', descYoung: 'Zapelji z miško čez kresničke (brez klikanja).', descOlder: 'Zapelji čez kresničke, izogni se rdečim vabam.' },
+      { id: 'click', name: '2. Klik', descYoung: 'Enkrat klikni vsak žir.', descOlder: 'Klikni zlate žire, rdečih vab ne klikaj.' },
+      { id: 'dblclick', name: '3. Dvoklik', descYoung: 'Dvoklikni vsak oreh.', descOlder: 'Hitro dvoklikni orehe, ne premikaj miške.' },
+      { id: 'falling', name: '4. Padajoča jabolka', descYoung: 'Klikni padajoča jabolka, preden padejo.', descOlder: 'Ujemi hitra jabolka, rdečih vab ne klikaj.' },
+      { id: 'drag', name: '5. Povleci in spusti', descYoung: 'Povleci gobe v košaro.', descOlder: 'Povleci gobe v ožjo košaro.' },
+      { id: 'rightclick', name: '6. Desni klik', descYoung: 'Z desnim klikom označi skrite sledi.', descOlder: 'Z desnim klikom preglej črtkane sledi (vabe ignoriraj).' }
+    ];
+
+    let ageGroup = 'young'; // 'young' | 'older'
+    let levelIdx = 0;
+    let score = 0;
+    let goal = 8;
+    let running = false;
+    let timeLeft = 0;
+    let timerId = null;
+    let spawnId = null;
+    let animId = null;
+
+    const arena = document.getElementById('arena');
+    const banner = document.getElementById('banner');
+    const bannerTitle = document.getElementById('bannerTitle');
+    const bannerDesc = document.getElementById('bannerDesc');
+    const taskText = document.getElementById('taskText');
+    const scoreEl = document.getElementById('score');
+    const goalEl = document.getElementById('goal');
+    const timerEl = document.getElementById('timer');
+    const nextBtn = document.getElementById('nextBtn');
+    const levelButtons = document.getElementById('levelButtons');
+
+    arena.addEventListener('contextmenu', e => e.preventDefault());
+
+    function cfg() {
+      return ageGroup === 'young'
+        ? { size: 74, goal: 6, time: 0, fallSpeed: 1.35, spawnMs: 1150, decoyChance: 0, basketW: 190, basketH: 130 }
+        : { size: 46, goal: 10, time: 30, fallSpeed: 2.8, spawnMs: 750, decoyChance: 0.3, basketW: 120, basketH: 95 };
+    }
+
+    function renderLevelButtons() {
+      levelButtons.innerHTML = '';
+      LEVELS.forEach((lv, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = lv.name;
+        b.className = i === levelIdx ? 'active' : '';
+        b.onclick = () => { levelIdx = i; prepareLevel(); };
+        levelButtons.appendChild(b);
+      });
+    }
+
+    function clearArena() {
+      [...arena.children].forEach(el => { if (el !== banner) el.remove(); });
+      clearInterval(timerId);
+      clearInterval(spawnId);
+      cancelAnimationFrame(animId);
+    }
+
+    function prepareLevel() {
+      clearArena();
+      running = false;
+      score = 0;
+      const c = cfg();
+      goal = c.goal;
+      scoreEl.textContent = score;
+      goalEl.textContent = goal;
+      const lv = LEVELS[levelIdx];
+      taskText.textContent = ageGroup === 'young' ? lv.descYoung : lv.descOlder;
+      timerEl.textContent = c.time ? `${c.time} s` : 'Brez omejitve';
+      nextBtn.style.display = 'none';
+      bannerTitle.textContent = lv.name;
+      bannerDesc.textContent = taskText.textContent;
+      banner.classList.add('show');
+      renderLevelButtons();
+    }
+
+    function addScore(delta) {
+      score = Math.max(0, score + delta);
+      scoreEl.textContent = score;
+      if (score >= goal) finishLevel(true);
+    }
+
+    function finishLevel(won) {
+      running = false;
+      clearArena();
+      bannerTitle.textContent = won ? 'Odlično! Stopnja opravljena 🎉' : 'Čas je potekel';
+      bannerDesc.textContent = `Zbranih točk: ${score} / ${goal}.`; banner.classList.add('show'); if (won && levelIdx < LEVELS.length - 1) nextBtn.style.display = 'inline-block'; }  function randPos(size, padBottom = 20) { const maxX = Math.max(10, arena.clientWidth - size - 16); const maxY = Math.max(10, arena.clientHeight - size - padBottom); return { x: 8 + Math.random() * maxX, y: 8 + Math.random() * maxY }; }  function startLevel() { clearArena(); running = true; score = 0; const c = cfg(); goal = c.goal; scoreEl.textContent = score; goalEl.textContent = goal; banner.classList.remove('show'); nextBtn.style.display = 'none';  if (c.time > 0) { timeLeft = c.time; timerEl.textContent = `${timeLeft} s`;
+        timerId = setInterval(() => {
+          timeLeft -= 1;
+          timerEl.textContent = `${timeLeft} s`; if (timeLeft <= 0) finishLevel(false); }, 1000); }  const id = LEVELS[levelIdx].id; if (id === 'hover' \vert{}\vert{} id === 'click' \vert{}\vert{} id === 'dblclick' \vert{}\vert{} id === 'rightclick') { const spawnBatch = () => { if (!running) return; const count = ageGroup === 'young' ? 4 : 6; for (let i = 0; i < count; i++) { const isDecoy = Math.random() < c.decoyChance; const el = document.createElement('div'); el.className = 'target' + (isDecoy ? ' decoy' : (id === 'rightclick' ? ' clue' : '')); el.style.width = el.style.height = `${c.size}px`;
+            el.style.fontSize = `${Math.round(c.size * 0.48)}px`; const pos = randPos(c.size); el.style.left = `${pos.x}px`;
+            el.style.top = `${pos.y}px`; el.textContent = isDecoy ? '💣' : (id === 'hover' ? '✨' : id === 'click' ? '🌰' : id === 'dblclick' ? '🥜' : '🔎');  const collect = () => { if (!running) return; el.remove(); addScore(isDecoy ? -2 : 1); if (arena.querySelectorAll('.target:not(.decoy)').length === 0) spawnBatch(); };  if (id === 'hover') el.onmouseenter = collect; if (id === 'click') el.onclick = collect; if (id === 'dblclick') el.ondblclick = collect; if (id === 'rightclick') el.oncontextmenu = e => { e.preventDefault(); collect(); }; arena.appendChild(el); } }; spawnBatch(); } else if (id === 'falling') { const items = []; const spawnApple = () => { if (!running) return; const isDecoy = Math.random() < c.decoyChance; const el = document.createElement('div'); el.className = 'target' + (isDecoy ? ' decoy' : ''); el.style.width = el.style.height = `${c.size}px`;
+          el.style.fontSize = `${Math.round(c.size * 0.48)}px`; const x = 12 + Math.random() * (arena.clientWidth - c.size - 24); const obj = { el, x, y: -c.size, isDecoy, speed: c.fallSpeed * (0.85 + Math.random() * 0.45) }; el.style.left = `${x}px`;
+          el.style.top = `${obj.y}px`; el.textContent = isDecoy ? '🕸️' : '🍎'; el.onclick = () => { if (!running) return; addScore(isDecoy ? -2 : 1); obj.dead = true; el.remove(); }; arena.appendChild(el); items.push(obj); }; spawnApple(); spawnId = setInterval(spawnApple, c.spawnMs);  const tick = () => { if (!running) return; for (let i = items.length - 1; i >= 0; i--) { const o = items[i]; if (o.dead) { items.splice(i, 1); continue; } o.y += o.speed; o.el.style.top = `${o.y}px`;
+            if (o.y > arena.clientHeight) {
+              o.el.remove();
+              items.splice(i, 1);
+            }
+          }
+          animId = requestAnimationFrame(tick);
+        };
+        animId = requestAnimationFrame(tick);
+      } else if (id === 'drag') {
+        const basket = document.createElement('div');
+        basket.className = 'basket';
+        basket.style.width = `${c.basketW}px`; basket.style.height = `${c.basketH}px`;
+        basket.textContent = '🧺 Košara';
+        arena.appendChild(basket);
+
+        const spawnMushroom = () => {
+          if (!running) return;
+          const el = document.createElement('div');
+          el.className = 'target';
+          el.style.width = el.style.height = `${c.size}px`; el.style.fontSize = `${Math.round(c.size * 0.48)}px`;
+          const pos = randPos(c.size, c.basketH + 40);
+          el.style.left = `${pos.x}px`; el.style.top = `${pos.y}px`;
+          el.textContent = '🍄';
+
+          let dragging = false, ox = 0, oy = 0;
+          el.onmousedown = e => {
+            if (e.button !== 0 || !running) return;
+            dragging = true;
+            const r = el.getBoundingClientRect();
+            ox = e.clientX - r.left;
+            oy = e.clientY - r.top;
+          };
+          window.addEventListener('mousemove', e => {
+            if (!dragging) return;
+            const ar = arena.getBoundingClientRect();
+            el.style.left = `${e.clientX - ar.left - ox}px`; el.style.top = `${e.clientY - ar.top - oy}px`;
+          });
+          window.addEventListener('mouseup', () => {
+            if (!dragging) return;
+            dragging = false;
+            const er = el.getBoundingClientRect();
+            const br = basket.getBoundingClientRect();
+            const hit = !(er.right < br.left || er.left > br.right || er.bottom < br.top || er.top > br.bottom);
+            if (hit) {
+              el.remove();
+              addScore(1);
+              if (running) spawnMushroom();
+            }
+          });
+          arena.appendChild(el);
+        };
+        for (let i = 0; i < (ageGroup === 'young' ? 3 : 4); i++) spawnMushroom();
+      }
+    }
+
+    document.getElementById('ageYoung').onclick = () => {
+      ageGroup = 'young';
+      document.getElementById('ageYoung').classList.add('active');
+      document.getElementById('ageOlder').classList.remove('active');
+      prepareLevel();
+    };
+    document.getElementById('ageOlder').onclick = () => {
+      ageGroup = 'older';
+      document.getElementById('ageOlder').classList.add('active');
+      document.getElementById('ageYoung').classList.remove('active');
+      prepareLevel();
+    };
+    document.getElementById('startBtn').onclick = startLevel;
+    document.getElementById('bannerStart').onclick = startLevel;
+    nextBtn.onclick = () => { levelIdx = Math.min(LEVELS.length - 1, levelIdx + 1); prepareLevel(); };
+
+    prepareLevel();
+  </script>
+</body>
+</html>
